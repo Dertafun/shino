@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профессиональный автосервис | Ремонт и обслуживание</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #FF5722; /* Оранжевый как в примере Kwork */
+            --secondary: #263238; /* Темно-серый */
+            --light: #f8f9fa;
+            --dark: #37474F;
+            --gray: #607D8B;
+            --border: #E0E0E0;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #FAFAFA;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка - на всю ширину экрана */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%; /* Увеличенные отступы по бокам */
+            width: 100%;
+            max-width: 100%; /* Без ограничения по ширине */
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .logo i {
+            color: white;
+            font-size: 24px;
+        }
+        
+        .site-info h1 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-top: 3px;
+        }
+        
+        .stars {
+            color: #FFC107;
+            margin-right: 5px;
+        }
+        
+        .rating-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .contact {
+            display: flex;
+            align-items: center;
+        }
+        
+        .phone {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-right: 20px;
+            color: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #E64A19;
+        }
+        
+        /* Баннер - как в примере */
+        .hero {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Услуги - как в примере Kwork */
+        .services {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .service-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .service-icon i {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .service-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Преимущества - как в примере */
+        .features {
+            padding: 60px 0;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            background: var(--light);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-icon i {
+            font-size: 30px;
+            color: var(--primary);
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .feature p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Отзывы - как в примере Kwork */
+        .testimonials {
+            padding: 60px 0;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+        
+        .testimonial-info h4 {
+            margin-bottom: 5px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-rating {
+            color: #FFC107;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-date {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .testimonial-text {
+            color: var(--dark);
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        /* Форма записи - как в примере */
+        .booking {
+            padding: 60px 0;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+        
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+        }
+        
+        /* Подвал - как в примере */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 10px;
+            color: #CFD8DC;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: #B0BEC5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #B0BEC5;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px; /* Уменьшаем отступы на мобильных */
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка - на всю ширину экрана -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="site-info">
+                    <h1>Автосервис "Мастер"</h1>
+                    <div class="rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="rating-text">4.8 (127 отзывов)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact">
+                <div class="phone">+7 (999) 123-45-67</div>
+                <a href="#booking" class="btn">Записаться онлайн</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Баннер - как в примере -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Профессиональный автосервис: ремонт и обслуживание автомобилей под ключ</h1>
+                    <p>От диагностики до финальной полировки — всё в одном месте. Гарантия качества на все виды работ.</p>
+                    <a href="#services" class="btn">Наши услуги</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.pinimg.com/736x/c0/91/9b/c0919b06705961cf943e5a0ac789822b.jpg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги - как в примере Kwork -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги и цены</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-oil-can"></i>
+                        </div>
+                        <div class="service-title">Замена масла</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Быстрая замена масла и фильтров с гарантией качества. Используем только сертифицированные масла.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 1 200 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="service-title">Диагностика двигателя</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Компьютерная диагностика всех систем двигателя. Выявляем скрытые проблемы и неисправности.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 800 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <div class="service-title">Ремонт подвески</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Комплексный ремонт всех элементов подвески. Восстанавливаем управляемость и комфорт.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 2 500 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-brake"></i>
+                        </div>
+                        <div class="service-title">Замена колодок</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Быстрая замена тормозных колодок любой сложности. Гарантируем безопасность на дороге.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 1 000 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-circle-notch"></i>
+                        </div>
+                        <div class="service-title">Шиномонтаж</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Сезонная смена шин, балансировка и ремонт проколов. Современное оборудование для точной работы.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 600 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-medical"></i>
+                        </div>
+                        <div class="service-title">Компьютерная диагностика</div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Полная диагностика электронных систем автомобиля. Современное оборудование для точной диагностики.
+                        </div>
+                        <div class="service-footer">
+                            <div class="price">от 1 000 ₽</div>
+                            <a href="#booking" class="btn">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества - как в примере -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Опыт более 10 лет</h3>
+                    <p>Более 10 000 довольных клиентов за годы работы. Наши мастера проходят регулярное обучение.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Гарантия на работы</h3>
+                    <p>Предоставляем гарантию до 2 лет на все виды работ. Используем только качественные запчасти.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Современное оборудование</h3>
+                    <p>Используем только профессиональное оборудование от ведущих мировых производителей.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3>Оригинальные запчасти</h3>
+                    <p>Работаем только с проверенными поставщиками. Гарантируем оригинальность запчастей.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы - как в примере Kwork -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Клиент" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Александр Петров</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="testimonial-date">15.05.2023</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Заменили подвеску быстро и качественно. Машина едет как новая! Рекомендую этот сервис всем друзьям. Цены адекватные, мастера профессионалы."
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Клиент" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Елена Смирнова</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="testimonial-date">22.06.2023</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Диагностика помогла найти проблему, которую другие не видели. Спасибо за профессионализм и честность! Теперь только к вам."
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Клиент" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Михаил Иванов</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="testimonial-date">10.07.2023</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Шиномонтаж сделали за 30 минут, как и обещали. Цены адекватные, персонал вежливый. Буду возвращаться сезонную смену резины."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма записи - как в примере -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2 class="section-title">Запишитесь на сервис онлайн</h2>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя *</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="car">Марка/модель авто *</label>
+                    <input type="text" id="car" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Вид услуги *</label>
+                    <select id="service" class="form-control" required>
+                        <option value="">Выберите услугу</option>
+                        <option value="oil">Замена масла</option>
+                        <option value="diagnostic">Диагностика двигателя</option>
+                        <option value="suspension">Ремонт подвески</option>
+                        <option value="brakes">Замена колодок</option>
+                        <option value="tires">Шиномонтаж</option>
+                        <option value="computer">Компьютерная диагностика</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">Записаться сейчас</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Подвал - как в примере -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Автозаводская, д. 23</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@automaster.ru</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Мы на карте</h3>
+                    <div style="height: 200px; background: rgba(255,255,255,0.1); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #B0BEC5;">
+                        <p>Карта проезда<br>(здесь будет интерактивная карта)</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Мы в соцсетях</h3>
+                    <p>Подписывайтесь на нас, чтобы быть в курсе акций и новостей</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Автосервис "Мастер". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка к форме записи
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Обработка формы записи
+        document.querySelector('.booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Здесь должна быть отправка данных на сервер
+            // Для примера просто покажем сообщение
+            const formElements = this.elements;
+            let formData = {
+                name: formElements.name.value,
+                phone: formElements.phone.value,
+                car: formElements.car.value,
+                service: formElements.service.value
+            };
+            
+            alert(`Спасибо, ${formData.name}! Ваша заявка принята.\nМы свяжемся с вами в ближайшее время.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
